@@ -1,9 +1,9 @@
 {
   "_comment": "Angaben für Impressum und Datenschutzerklärung. Felder mit „[…]“ bitte ausfüllen, dann python3 scripts/build_map.py. Leer lassen geht nicht: unausgefüllte Felder erscheinen auf der Seite gelb markiert.",
   "name": "Mohammad Baghaei Saryazdi",
-  "strasse": "[redigiert]",
-  "plz_ort": "[redigiert]",
-  "email": "[redigiert]",
+  "strasse": "",
+  "plz_ort": "",
+  "email": "",
   "telefon": "",
   "stand": "4. November 2026"
 }

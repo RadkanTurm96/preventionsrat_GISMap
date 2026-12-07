@@ -4,6 +4,8 @@
 
 **Karte online:** https://freexyz-halfpi.github.io/preventionsrat_GISMap/
 
+**Quellcode und öffentliche Meldungen:** https://github.com/RadkanTurm96/preventionsrat_GISMap
+
 Interaktive GIS-Karte des Präventionsrats für den Stadtbezirk Buchholz-Kleefeld in Hannover
 (Stadtteile Groß-Buchholz, Kleefeld und Heideviertel).
 

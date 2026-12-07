@@ -590,13 +590,13 @@ details.more-info p { margin: 8px 0 0; }
         <button class="sheet-toggle" id="sheetToggle" aria-expanded="true" aria-controls="panelBody">Filter</button>
       </div>
       <div class="tabs" role="tablist" aria-label="Ansicht">
-        <button type="button" role="tab" id="tab-orte" data-view="orte" aria-selected="true"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Orte</button>
-        <button type="button" role="tab" id="tab-schulweg" data-view="schulweg" aria-selected="false"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg></span>Schulwege</button>
-        <button type="button" role="tab" id="tab-zahlen" data-view="zahlen" aria-selected="false"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M2 21h20"/></svg></span>Zahlen</button>
-        <button type="button" role="tab" id="tab-themen" data-view="themen" aria-selected="false"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></span>Themen</button>
+        <button type="button" role="tab" id="tab-orte" data-view="orte" aria-controls="panelBody" aria-selected="true" tabindex="0"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Orte</button>
+        <button type="button" role="tab" id="tab-schulweg" data-view="schulweg" aria-controls="viewSchulweg" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg></span>Schulwege</button>
+        <button type="button" role="tab" id="tab-zahlen" data-view="zahlen" aria-controls="viewZahlen" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M2 21h20"/></svg></span>Zahlen</button>
+        <button type="button" role="tab" id="tab-themen" data-view="themen" aria-controls="viewThemen" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></span>Themen</button>
       </div>
     </div>
-    <div class="panel-body" id="viewThemen" hidden>
+    <div class="panel-body" id="viewThemen" role="tabpanel" aria-labelledby="tab-themen" tabindex="0" hidden>
       <div class="callout" id="districtNote"></div>
       <div class="summary-row" id="issueSummary"></div>
       <p class="hero">Was verändert sich im Stadtteil? Hier sehen Sie Themen, geplante Schritte und bereits umgesetzte Maßnahmen – mit Quellen und Zuständigkeit, soweit bekannt.</p>
@@ -618,7 +618,7 @@ details.more-info p { margin: 8px 0 0; }
         Themen und Maßnahmen stammen aus den im Eintrag genannten Quellen (Tätigkeitsberichte, Sitzungsunterlagen des Stadtbezirksrats), Stand <span id="issuesAsof"></span>. Jeder Eintrag nennt seine Quelle. Idee für später: Meldungen von Anwohnenden erscheinen erst, nachdem der Präventionsrat sie geprüft hat (Ablauf mit dem Präventionsrat abzustimmen).
       </footer>
     </div>
-    <div class="panel-body" id="viewSchulweg" hidden>
+    <div class="panel-body" id="viewSchulweg" role="tabpanel" aria-labelledby="tab-schulweg" tabindex="0" hidden>
       <p class="hero">Wo lohnt sich eine Begehung? Farbe = Prüfbedarf rund um jede Schule.</p>
       <details class="more-info"><summary>So lesen Sie die Karte</summary><p>Um jede Schule liegt eine Kernzone (100 m, Bringen und Abholen) und ein Schulumfeld (300 m, Weg zu Fuß und mit dem Rad). Der <b>Prüfbedarf</b> ist ein Hinweis, keine amtliche Unfallanalyse, und beruht auf OpenStreetMap-Daten.</p></details>
       <section class="report" id="percBox" hidden></section>
@@ -646,7 +646,7 @@ details.more-info p { margin: 8px 0 0; }
         Grundlage: OpenStreetMap-Daten (Schulen, Haltestellen, Wege, Hauptstraßen, Querungen), Stand <span id="swAsof"></span>. Kennzahlen zu Unfällen und Bevölkerung im Tab „Zahlen“.
       </footer>
     </div>
-    <div class="panel-body" id="viewZahlen" hidden>
+    <div class="panel-body" id="viewZahlen" role="tabpanel" aria-labelledby="tab-zahlen" tabindex="0" hidden>
       <p class="hero">Wählen Sie eine Kennzahl, die Karte färbt sich nach Stadtteil.</p>
       <details class="more-info"><summary>Hintergrund &amp; Daten</summary><p>Für alle, die genauer nachsehen möchten: Strukturdaten 2026 (Stand 2024 und 2025), Sozialbericht 2023 und Sicherheitsbericht 2025 der Stadt. Die Kennzahlen sind Gesprächsgrundlagen für Begehungen, kein Ranking von Stadtteilen. Quellen und Datenstände stehen weiter unten.</p></details>
       <section>
@@ -666,7 +666,7 @@ details.more-info p { margin: 8px 0 0; }
       </section>
       
     </div>
-    <div class="panel-body about" id="viewUeber" hidden>
+    <div class="panel-body about" id="viewUeber" role="region" aria-labelledby="infoBtn" tabindex="-1" hidden>
       <div class="callout"><b>Über diese Karte.</b> Ein Entwurf/Vorschlag für den Präventionsrat Buchholz-Kleefeld. Nicht offiziell, nicht von der Stadt oder dem Präventionsrat herausgegeben.</div>
       <button class="btn big" type="button" id="openProposal" hidden>Ausführlichen Vorschlag lesen</button>
       <h3>Wofür ist die Karte?</h3>
@@ -703,7 +703,7 @@ details.more-info p { margin: 8px 0 0; }
       </ul>
       <p class="note">Kontakt: <span id="ueMail"></span> · <a href="__ROOT__impressum.html">Impressum</a> · <a href="__ROOT__datenschutz.html">Datenschutz</a></p>
     </div>
-    <div class="panel-body" id="panelBody">
+    <div class="panel-body" id="panelBody" role="tabpanel" aria-labelledby="tab-orte" tabindex="0">
       <div class="orte-top">
         <p class="hero">Orte im Bezirk finden. Wählen Sie, was auf der Karte erscheinen soll.</p>
         <input class="search" id="q" type="search" placeholder="Suchen: Schule, Jugendzentrum, Straße …" aria-label="Orte suchen" autocomplete="off">
@@ -987,7 +987,7 @@ const LABEL = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 const state = { district: "alle", q: "", on: new Set(DEFAULT_ON), unlit: false, sel: null };
-try { const s = JSON.parse(localStorage.getItem("pa-" + DD.slug) || "null"); if (s) { state.on = new Set(s.on); state.district = s.district || "alle"; } } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem("pa-" + DD.slug) || "null"); if (s) { state.on = new Set(s.on); state.district = s.district || "alle"; state.unlit = !!s.unlit; } } catch (e) {}
 const save = () => { try { localStorage.setItem("pa-" + DD.slug, JSON.stringify({ on: [...state.on], district: state.district, unlit: state.unlit })); } catch (e) {} };
 
 // ---------- map + self-drawn basemap ----------
@@ -1306,11 +1306,11 @@ if (matchMedia("(max-width: 760px)").matches) setSheet(false);
 
 // ---------- Themen, Meldungen, Vorschlag ----------
 const LEGAL_ROOT = "__ROOT__";
-const REPO = "FreeXYZ-HalfPI/preventionsrat_GISMap";
+const REPO = "RadkanTurm96/preventionsrat_GISMap";
 const URL_LICHT = "https://www.hannover.de/Leben-in-der-Region-Hannover/Verwaltungen-Kommunen/Die-Verwaltung-der-Landeshauptstadt-Hannover/Dezernate-und-Fachbereiche-der-LHH/Stadtentwicklung-und-Bauen/Fachbereich-Tiefbau/Service/St%C3%B6rungen-der-Stra%C3%9Fenbeleuchtung-melden";
 const URL_MAENGEL = "https://www.hannover.de/Leben-in-der-Region-Hannover/B%C3%BCrger-Service/B%C3%BCrger-Service-in-der-Landeshauptstadt-Hannover/Ideen-und-Beschwerden/M%C3%A4ngelhinweiskarte";
 const URL_PBK = DD.praeventionsrat.url;
-const STATUS = { neu: ["Neu gemeldet", "--st-neu"], offen: ["Offen", "--st-offen"], in_bearbeitung: ["In Bearbeitung", "--st-bearb"], umgesetzt: ["Umgesetzt", "--st-umgesetzt"] };
+const STATUS = { neu: ["Neu gemeldet", "--st-neu"], offen: ["Offen", "--st-offen"], geprueft: ["Geprüft", "--st-bearb"], in_bearbeitung: ["In Bearbeitung", "--st-bearb"], umgesetzt: ["Umgesetzt", "--st-umgesetzt"] };
 const ISS = DATA.issues;
 const iState = { status: "alle", type: "alle" };
 let liveIssues = [];
@@ -1388,14 +1388,14 @@ function renderIssueFilters() {
   const seg = (el, opts, key) => {
     $(el).innerHTML = opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${iState[key] === v}">${l}</button>`).join("");
   };
-  seg("statusFilter", [["alle", "Alle"], ...(cnt(i => i.status === "neu") ? [["neu", `Neu gemeldet (${cnt(i => i.status === "neu")})`]] : []), ["offen", `Offen (${cnt(i => i.status === "offen")})`], ["in_bearbeitung", `In Bearbeitung (${cnt(i => i.status === "in_bearbeitung")})`], ["umgesetzt", `Umgesetzt (${cnt(i => i.status === "umgesetzt")})`]], "status");
+  seg("statusFilter", [["alle", "Alle"], ...(cnt(i => i.status === "neu") ? [["neu", `Neu gemeldet (${cnt(i => i.status === "neu")})`]] : []), ["offen", `Offen (${cnt(i => i.status === "offen")})`], ...(cnt(i => i.status === "geprueft") ? [["geprueft", `Geprüft (${cnt(i => i.status === "geprueft")})`]] : []), ["in_bearbeitung", `In Bearbeitung (${cnt(i => i.status === "in_bearbeitung")})`], ["umgesetzt", `Umgesetzt (${cnt(i => i.status === "umgesetzt")})`]], "status");
   seg("typeFilter", [["alle", "Alle"], ["problem", "Probleme"], ["massnahme", "Maßnahmen"]], "type");
   $("issueSummary").innerHTML = `<span><b>${cnt(i => i.type === "problem" && !i.live && !i.local)}</b> Themen</span><span><b>${cnt(i => i.type === "massnahme")}</b> Maßnahmen</span><span><b>${liveIssues.length}</b> geprüfte Meldungen</span>${localIssues.length ? `<span><b>${localIssues.length}</b> neu gemeldet</span>` : ""}`;
   $("localNote").innerHTML = localIssues.length ? `Neu gemeldete Probleme sind auf der Karte sichtbar. Im Prototyp nur auf diesem Gerät. <button class="btn small ghost" type="button" id="localClear">Meine Test-Meldungen löschen</button>` : "";
 }
 function renderIssues() {
   renderIssueFilters();
-  const order = { neu: -1, offen: 0, in_bearbeitung: 1, umgesetzt: 2 };
+  const order = { neu: -1, offen: 0, geprueft: 0.5, in_bearbeitung: 1, umgesetzt: 2 };
   const list = filteredIssues().sort((a, b) => order[a.status] - order[b.status] || (a.type > b.type ? 1 : -1));
   const card = it => `<li class="issue" style="--sc:var(${STATUS[it.status][1]})">
       ${pill(it)}<h3>${esc(issueTitle(it))}</h3>
@@ -1447,7 +1447,7 @@ function parseIssue(i) {
   const desc = field(i.body, "Was ist das Problem\\?"), idea = field(i.body, "Was schlagen Sie vor\\?");
   return {
     id: "GH" + i.number, number: i.number, live: true, url: i.html_url, type: "problem",
-    status: names.includes("umgesetzt") || i.state === "closed" ? "umgesetzt" : names.includes("in-bearbeitung") ? "in_bearbeitung" : "offen",
+    status: names.includes("umgesetzt") || i.state === "closed" ? "umgesetzt" : names.includes("in-bearbeitung") ? "in_bearbeitung" : names.includes("geprueft") ? "geprueft" : "offen",
     title: i.title.replace(/^\[Meldung\]\s*/, "") || field(i.body, "Ort") || "Meldung",
     summary: [field(i.body, "Thema"), field(i.body, "Ort"), desc.length > 280 ? desc.slice(0, 277) + "…" : desc, idea ? "Vorschlag: " + (idea.length > 160 ? idea.slice(0, 157) + "…" : idea) : ""].filter(Boolean).join(" · "),
     stadtteil: coords ? stadtteilAt(coords[0], coords[1]) : null, outside: !!coords && !inBezirk(coords[0], coords[1]), coords: coords && inBezirk(coords[0], coords[1]) ? coords : null,
@@ -2048,7 +2048,11 @@ $("choroSel").addEventListener("click", e => { const b = e.target.closest("butto
 
 // views: tabs + proposal overlay
 function setView(v) {
-  document.querySelectorAll(".tabs [role=tab]").forEach(t => t.setAttribute("aria-selected", t.dataset.view === v));
+  if (v !== "ueber") document.querySelectorAll(".tabs [role=tab]").forEach(t => {
+    const active = t.dataset.view === v;
+    t.setAttribute("aria-selected", active);
+    t.tabIndex = active ? 0 : -1;
+  });
   $("panelBody").hidden = v !== "orte";
   $("viewThemen").hidden = v !== "themen";
   $("viewSchulweg").hidden = v !== "schulweg";
@@ -2065,6 +2069,18 @@ function setView(v) {
   drawBounds();
 }
 let curView = "orte";
+const tabList = document.querySelector(".tabs");
+tabList.addEventListener("keydown", e => {
+  const tabs = [...tabList.querySelectorAll("[role=tab]")], current = tabs.indexOf(e.target.closest("[role=tab]"));
+  if (current < 0) return;
+  let next = current;
+  if (e.key === "ArrowRight") next = (current + 1) % tabs.length;
+  else if (e.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = tabs.length - 1;
+  else return;
+  e.preventDefault(); tabs[next].focus(); tabs[next].click();
+});
 document.querySelectorAll(".tabs [role=tab]").forEach(t => t.addEventListener("click", () => {
   const v = t.dataset.view, changed = v !== curView; curView = v;
   setView(v); setSheet(true);
@@ -2074,7 +2090,11 @@ document.querySelectorAll(".tabs [role=tab]").forEach(t => t.addEventListener("c
     map.fitBounds(L.geoJSON(f).getBounds(), { padding: [20, 20], animate: false });
   }
 }));
-$("infoBtn").addEventListener("click", () => { curView = $("viewUeber").hidden ? "ueber" : "orte"; setView($("viewUeber").hidden ? "ueber" : "orte"); setSheet(true); });
+$("infoBtn").addEventListener("click", () => {
+  const opening = $("viewUeber").hidden;
+  setView(opening ? "ueber" : curView); setSheet(true);
+  if (opening) $("viewUeber").focus({ preventScroll: true });
+});
 function openProposal() { $("proposal").hidden = false; $("proposal").scrollTop = 0; $("propTitle").setAttribute("tabindex", "-1"); $("propTitle").focus(); }
 function closeProposal() { $("proposal").hidden = true; map.invalidateSize(); }
 $("openProposal").addEventListener("click", openProposal);
